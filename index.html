@@ -119,6 +119,9 @@ h1 .accent{color:var(--green);}
 .price-features{list-style:none;font-size:14px;color:var(--ink);}
 .price-features li{padding:8px 0;border-top:1px solid var(--border);display:flex;gap:8px;}
 .price-features li:first-child{border-top:none;}
+.price-pay-btn{width:100%;background:var(--accent,var(--green));color:#fff;border:none;padding:13px;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer;margin-top:22px;transition:opacity .15s;}
+.price-pay-btn:hover{opacity:.9;}
+.price-pay-note{font-size:11px;color:var(--muted);text-align:center;margin-top:8px;line-height:1.5;}
 .price-check{color:var(--accent);font-weight:800;flex-shrink:0;}
 @media(max-width:820px){.pricing-grid{grid-template-columns:1fr;}.price-card.featured{transform:none;}}
 
@@ -260,6 +263,7 @@ footer a:hover{color:var(--green-dark);}
           <li><span class="price-check">✓</span> Hot keys &amp; cartwall</li>
           <li><span class="price-check">✓</span> WhatsApp support</li>
         </ul>
+        <button class="price-pay-btn" onclick="snPay(800,'AirDesk Pro — Standard')">Pay GH₵800 →</button>
       </div>
       <div class="price-card featured" style="--accent:#6366F1">
         <div class="price-tag">Most popular</div>
@@ -272,6 +276,7 @@ footer a:hover{color:var(--green-dark);}
           <li><span class="price-check">✓</span> RDS / metadata</li>
           <li><span class="price-check">✓</span> Online streaming (Icecast)</li>
         </ul>
+        <button class="price-pay-btn" onclick="snPay(1600,'AirDesk Pro — Pro')">Pay GH₵1,600 →</button>
       </div>
       <div class="price-card" style="--accent:#EC4899">
         <div class="price-tier-name">Voice Track</div>
@@ -283,6 +288,7 @@ footer a:hover{color:var(--green-dark);}
           <li><span class="price-check">✓</span> Multi-presenter accounts</li>
           <li><span class="price-check">✓</span> Priority onboarding call</li>
         </ul>
+        <button class="price-pay-btn" onclick="snPay(2400,'AirDesk Pro — Voice Track')">Pay GH₵2,400 →</button>
       </div>
     </div>
   </div>
@@ -387,6 +393,8 @@ footer a:hover{color:var(--green-dark);}
           <li><span class="price-check">✓</span> Android app</li>
           <li><span class="price-check">✓</span> App store submission</li>
         </ul>
+        <button class="price-pay-btn" onclick="snPay(15000,'AirDesk TV — Starter setup')">Pay GH₵15,000 setup →</button>
+        <p class="price-pay-note">Monthly fee invoiced separately after setup</p>
       </div>
       <div class="price-card featured" style="--accent:#6366F1">
         <div class="price-tag">Most popular</div>
@@ -399,6 +407,8 @@ footer a:hover{color:var(--green-dark);}
           <li><span class="price-check">✓</span> Android TV / Google TV app</li>
           <li><span class="price-check">✓</span> Priority WhatsApp support</li>
         </ul>
+        <button class="price-pay-btn" onclick="snPay(25000,'AirDesk TV — Growth setup')">Pay GH₵25,000 setup →</button>
+        <p class="price-pay-note">Monthly fee invoiced separately after setup</p>
       </div>
       <div class="price-card" style="--accent:#EC4899">
         <div class="price-tier-name">Full Reach</div>
@@ -410,6 +420,8 @@ footer a:hover{color:var(--green-dark);}
           <li><span class="price-check">✓</span> All 6 platforms live</li>
           <li><span class="price-check">✓</span> Dedicated onboarding call</li>
         </ul>
+        <button class="price-pay-btn" onclick="snPay(35000,'AirDesk TV — Full Reach setup')">Pay GH₵35,000 setup →</button>
+        <p class="price-pay-note">Monthly fee invoiced separately after setup</p>
       </div>
     </div>
   </div>
@@ -471,6 +483,8 @@ footer a:hover{color:var(--green-dark);}
           <li><span class="price-check">✓</span> Contact &amp; social links</li>
           <li><span class="price-check">✓</span> Basic SEO setup</li>
         </ul>
+        <button class="price-pay-btn" onclick="snPay(5000,'AirDesk Web — Starter Site')">Pay GH₵5,000 →</button>
+        <p class="price-pay-note">Hosting fee invoiced separately after launch</p>
       </div>
       <div class="price-card featured" style="--accent:#6366F1">
         <div class="price-tag">Most popular</div>
@@ -483,6 +497,8 @@ footer a:hover{color:var(--green-dark);}
           <li><span class="price-check">✓</span> CMS for news &amp; events</li>
           <li><span class="price-check">✓</span> Analytics &amp; AdSense setup</li>
         </ul>
+        <button class="price-pay-btn" onclick="snPay(12000,'AirDesk Web — Station Site')">Pay GH₵12,000 →</button>
+        <p class="price-pay-note">Hosting fee invoiced separately after launch</p>
       </div>
       <div class="price-card" style="--accent:#10B981">
         <div class="price-tier-name">Full Platform</div>
@@ -494,6 +510,8 @@ footer a:hover{color:var(--green-dark);}
           <li><span class="price-check">✓</span> Ongoing content support</li>
           <li><span class="price-check">✓</span> Priority WhatsApp support</li>
         </ul>
+        <button class="price-pay-btn" onclick="snPay(25000,'AirDesk Web — Full Platform')">Pay GH₵25,000 →</button>
+        <p class="price-pay-note">Hosting fee invoiced separately after launch</p>
       </div>
     </div>
   </div>
@@ -537,5 +555,37 @@ footer a:hover{color:var(--green-dark);}
   </div>
 </footer>
 
+<script>
+function snPay(amountGHS, itemName){
+  var email = prompt("Enter your email for the payment receipt:");
+  if(!email) return;
+
+  function launch(){
+    var handler = PaystackPop.setup({
+      key: 'pk_live_328bca15b76ff8f294e7c8d07a74263d21bc0ca1',
+      email: email,
+      amount: Math.round(Number(amountGHS) * 100),
+      currency: 'GHS',
+      ref: 'ADPRO' + Math.floor(Math.random() * 1000000000),
+      metadata: { item: itemName },
+      callback: function(response){
+        alert('Payment successful! Reference: ' + response.reference + '\n\nWe will reach out on WhatsApp to complete setup for: ' + itemName);
+      },
+      onClose: function(){}
+    });
+    handler.openIframe();
+  }
+
+  if (window.PaystackPop) {
+    launch();
+  } else {
+    var s = document.createElement('script');
+    s.src = 'https://js.paystack.co/v1/inline.js';
+    s.onload = launch;
+    s.onerror = function(){ alert('Could not load the payment form. Please check your connection and try again.'); };
+    document.head.appendChild(s);
+  }
+}
+</script>
 </body>
 </html>
