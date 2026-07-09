@@ -103,7 +103,8 @@ h1 .accent{color:var(--green);}
 .platform-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:44px;}
 .platform-card{border:1.5px solid var(--border);border-top:4px solid var(--accent,var(--green));border-radius:12px;padding:22px 10px;text-align:center;transition:transform .15s;}
 .platform-card:hover{transform:translateY(-3px);}
-.platform-icon{font-size:28px;margin-bottom:10px;}
+.platform-icon{font-size:28px;margin-bottom:10px;height:32px;display:flex;align-items:center;justify-content:center;}
+.platform-icon img{max-height:32px;max-width:80%;object-fit:contain;}
 .platform-name{font-size:13px;font-weight:700;}
 @media(max-width:760px){.platform-grid{grid-template-columns:repeat(3,1fr);}}
 
@@ -342,10 +343,10 @@ footer a:hover{color:var(--green-dark);}
     <p class="section-sub">We build, submit and maintain your app across every major platform — no separate vendor per screen.</p>
     <div class="platform-grid">
       <div class="platform-card" style="--accent:#0F172A"><div class="platform-icon">📱</div><div class="platform-name">iOS</div></div>
-      <div class="platform-card" style="--accent:#10B981"><div class="platform-icon">🤖</div><div class="platform-name">Android</div></div>
-      <div class="platform-card" style="--accent:#F59E0B"><div class="platform-icon">🔥</div><div class="platform-name">Fire TV</div></div>
-      <div class="platform-card" style="--accent:#0EA5E9"><div class="platform-icon">📺</div><div class="platform-name">Google TV</div></div>
-      <div class="platform-card" style="--accent:#EC4899"><div class="platform-icon">💠</div><div class="platform-name">LG Smart TV</div></div>
+      <div class="platform-card" style="--accent:#10B981"><div class="platform-icon"><img src="assets/androidtv-logo.png" alt="Android"></div><div class="platform-name">Android</div></div>
+      <div class="platform-card" style="--accent:#F59E0B"><div class="platform-icon"><img src="assets/firetv-logo.png" alt="Fire TV"></div><div class="platform-name">Fire TV</div></div>
+      <div class="platform-card" style="--accent:#0EA5E9"><div class="platform-icon"><img src="assets/googletv-logo.png" alt="Google TV"></div><div class="platform-name">Google TV</div></div>
+      <div class="platform-card" style="--accent:#EC4899"><div class="platform-icon"><img src="assets/lgtv-logo.png" alt="LG Smart TV"></div><div class="platform-name">LG Smart TV</div></div>
       <div class="platform-card" style="--accent:#6366F1"><div class="platform-icon">🌐</div><div class="platform-name">Web</div></div>
     </div>
   </div>
